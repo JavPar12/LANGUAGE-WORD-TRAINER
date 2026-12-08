@@ -1,0 +1,12 @@
+{
+  "name": "language-word-trainer",
+  "version": "1.0.0",
+  "description": "Language Word Trainer - WDD 330 final project (HTML, CSS and vanilla JavaScript)",
+  "type": "module",
+  "scripts": {
+    "lint": "eslint js"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0"
+  }
+}

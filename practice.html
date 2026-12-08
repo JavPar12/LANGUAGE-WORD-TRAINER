@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n="title.practice">Practice | Language Word Trainer</title>
+    <meta name="description" content="Practice your saved vocabulary with flashcards, spaced repetition and a daily streak." data-i18n-content="desc.practice" />
+    <meta name="theme-color" content="#0F766E" />
+    <meta property="og:title" content="Practice | Language Word Trainer" data-i18n-content="title.practice" />
+    <meta property="og:description" content="Practice your saved vocabulary with flashcards, spaced repetition and a daily streak." data-i18n-content="desc.practice" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script type="module" src="js/practice-page.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="" width="40" height="40" />
+        <span>Language Word Trainer</span>
+      </a>
+      <nav class="main-nav" aria-label="Main" data-i18n-aria-label="nav.main">
+          <a href="index.html">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M10.5 3a7.5 7.5 0 1 0 4.6 13.4l4.5 4.5 1.4-1.4-4.5-4.5A7.5 7.5 0 0 0 10.5 3zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11z"/></svg>
+            <span data-i18n="nav.search">Search</span>
+          </a>
+          <a href="my-words.html">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 5h16v2H4zm0 6h16v2H4zm0 6h10v2H4z"/></svg>
+            <span data-i18n="nav.words">My Words</span>
+          </a>
+          <a href="practice.html" aria-current="page">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M5 4h11a2 2 0 0 1 2 2v1h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-1H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v9h11V6zm3 11v1h11V9h-1v6a2 2 0 0 1-2 2z"/></svg>
+            <span data-i18n="nav.practice">Practice</span>
+          </a>
+      </nav>
+      <div class="header-pickers">
+        <div class="language-picker">
+          <label for="language-select" data-i18n="header.learning">Learning:</label>
+          <select id="language-select" name="learning-language"></select>
+        </div>
+        <div class="language-picker">
+          <label for="ui-language-select" data-i18n="header.interface">Interface:</label>
+          <select id="ui-language-select" name="interface-language"></select>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="page">
+      <h1 data-i18n="practice.heading">Practice</h1>
+
+      <div class="filters" role="group" aria-label="Choose the words to practice" data-i18n-aria-label="practice.filters">
+        <div class="field">
+          <label for="practice-language" data-i18n="practice.language">Language</label>
+          <select id="practice-language" name="practice-language"></select>
+        </div>
+        <div class="field">
+          <label for="practice-list" data-i18n="practice.words">Words</label>
+          <select id="practice-list" name="practice-list"></select>
+        </div>
+        <div class="field">
+          <label for="practice-mode" data-i18n="practice.mode">Mode</label>
+          <select id="practice-mode" name="practice-mode"></select>
+        </div>
+      </div>
+
+      <div class="two-columns">
+        <div class="column-main">
+          <div id="card-area">
+            <p id="card-counter" class="label" aria-live="polite">Card 0 of 0</p>
+            <div id="progress-bar" class="progress" role="progressbar" aria-label="Session progress" data-i18n-aria-label="practice.progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+
+            <div id="flashcard" class="flashcard">
+              <div class="flashcard-inner">
+                <div class="flashcard-face flashcard-front">
+                  <p id="front-label" class="label"></p>
+                  <p id="card-word" class="card-word"></p>
+                </div>
+                <div id="card-back" class="flashcard-face flashcard-back" aria-hidden="true">
+                  <p class="label" data-i18n="practice.meaning">Meaning</p>
+                  <p id="card-answer" class="card-word card-answer"></p>
+                  <p id="card-note" class="muted"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <button id="reveal-btn" class="btn" type="button" data-i18n="practice.show">Show answer</button>
+            </div>
+            <div id="grade-actions" class="card-actions card-actions-two" hidden>
+              <button id="known-btn" class="btn" type="button" data-i18n="practice.known">I knew it</button>
+              <button id="review-btn" class="btn btn-outline" type="button" data-i18n="practice.review">Review again</button>
+            </div>
+            <p class="muted small" data-i18n="practice.keyboard">Keyboard: Space shows the answer, K = I knew it, R = Review again.</p>
+          </div>
+
+          <section id="empty-state" class="card empty" hidden>
+            <h2 data-i18n="practice.emptyTitle">Nothing to practice</h2>
+            <p id="empty-message"></p>
+            <div class="card-actions card-actions-two">
+              <button class="btn " type="button" data-starter data-i18n="starter.add">Add starter deck</button>
+              <a class="btn btn-outline" href="index.html" data-i18n="words.goSearch">Go to Search</a>
+            </div>
+            <div data-starter-message aria-live="polite"></div>
+          </section>
+
+          <section id="summary" class="card empty" hidden>
+            <h2 data-i18n="practice.summaryTitle">Session complete</h2>
+            <p id="summary-text"></p>
+            <div class="card-actions card-actions-two">
+              <button id="restart-btn" class="btn" type="button" data-i18n="practice.again">Practice again</button>
+              <a class="btn btn-outline" href="my-words.html" data-i18n="practice.goWords">Go to My Words</a>
+            </div>
+          </section>
+        </div>
+
+        <aside class="column-side" aria-label="Session information" data-i18n-aria-label="practice.info">
+          <section class="card" aria-labelledby="session-title">
+            <h2 id="session-title" data-i18n="practice.session">This session</h2>
+            <dl class="stats" aria-live="polite">
+              <div><dt data-i18n="practice.statKnown">Known</dt><dd id="stat-known">0</dd></div>
+              <div><dt data-i18n="practice.statReview">To review</dt><dd id="stat-review">0</dd></div>
+              <div><dt data-i18n="practice.statRemaining">Remaining</dt><dd id="stat-remaining">0</dd></div>
+            </dl>
+            <button id="hint-btn" class="btn btn-outline btn-full" type="button" data-i18n="practice.hint">Show hint</button>
+            <p id="hint-text" class="hint" hidden></p>
+          </section>
+
+          <section class="card" aria-labelledby="streak-title">
+            <h2 id="streak-title" data-i18n="practice.streak">Streak</h2>
+            <p id="streak-text" class="streak" aria-live="polite"></p>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        <span data-i18n="footer.translations">Translations by</span>
+        <a href="https://mymemory.translated.net/" target="_blank" rel="noopener noreferrer">MyMemory</a>.
+        <span data-i18n="footer.dictionary">Dictionary data from</span>
+        <a href="https://en.wiktionary.org/" target="_blank" rel="noopener noreferrer">Wiktionary</a>
+        (CC BY-SA 4.0).
+      </p>
+      <p>&copy; <span id="year">2026</span> Language Word Trainer &middot; <span data-i18n="footer.project">WDD 330 final project</span></p>
+    </footer>
+  </body>
+</html>
